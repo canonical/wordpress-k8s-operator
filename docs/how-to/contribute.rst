@@ -31,17 +31,17 @@ The documentation is set up so that Read the Docs renders the code cell output o
 
 For local development of the Jupyter notebooks, you can install `JupyterLab <https://jupyter.org/install>`_ or use the `Jupyter notebook VS Code extension <https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter>`_.
 
-The Makefile targets ``make html-with-exec`` and ``make serve-with-exec`` are intended to be used within VMs or containers to execute the Jupyter notebook.
+The notebook is executed and published with `doc-exec <https://github.com/canonical/doc-exec>`_.
+By default, ``make html`` renders the notebook without outputs and executes nothing.
+
+``make html DOC_EXEC_MODE=execute`` executes the Jupyter notebook.
 This is intended for developers who want to test the code cells locally in the Jupyter notebooks.
 Since the Jupyter notebook documentation often will involve installing software such as Juju, LXD, and Kubernetes, it is recommended to use a VM or container to avoid conflicts with your local environment.
 In addition, the installation would need superuser privileges.
 
-The Makefile targets ``make html-with-artifact`` and ``make serve-with-artifact`` download the artifacts of the executed Jupyter notebook from GitHub Workflows, and use them to render the documentation locally.
-This is intended for developers who want to preview the documentation locally. 
-As the executed Jupyter notebook will be used by Read the Docs to render the documentation, this should result in the same output.
-To use these targets, the commit must be pushed to GitHub and the workflow to execute Jupyter notebook must complete successfully.
-In addition, the ``GITHUB_TOKEN`` environment variable must be set to a valid GitHub token with permission to read the repository and workflows.
-This GitHub token is used to find and download the artifact from the workflow run of the same commit hash.
+``make html DOC_EXEC_MODE=release`` renders the outputs that Read the Docs uses, published from the ``main`` branch.
+``make html DOC_EXEC_MODE=artifact`` renders the outputs of the GitHub workflow run for the current commit.
+To use it, the commit must be pushed to GitHub, and the ``GITHUB_TOKEN`` or ``GH_TOKEN`` environment variable must be set to a GitHub token that can read the repository and its workflows.
 
 AI usage
 --------

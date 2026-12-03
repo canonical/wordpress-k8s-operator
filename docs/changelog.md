@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Each revision is versioned by the date of the revision.
 
+## 2026-12-03
+
+- chore(docs): the tutorial notebook is now executed in CI and published with
+  `doc-exec`, replacing the charm's own notebook extensions, Make targets and workflows.
+
 ## 2026-11-16
 
 - docs(chore): Update landing pages to use `{ref}`-based references over direct paths.

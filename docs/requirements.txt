@@ -37,5 +37,5 @@ rst2html==2020.7.4
 vale==3.22.0.0
 
 # Downstream-specific dependencies (tutorial notebook)
-myst-nb==1.1.2
+doc-exec @ git+https://github.com/canonical/doc-exec@280d362e0e900dc1986039c4382d052b9c305836
 bash_kernel==0.10.0

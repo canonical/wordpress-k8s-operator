@@ -5,23 +5,15 @@ name: Execute Tutorial Notebook
 
 on:
   pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
 
 jobs:
-  execute-notebook:
-    name: Execute Tutorial Notebook
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Build docs
-        run: |
-          cd docs && make html-with-exec
-
-      - name: Upload executed notebook artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: tutorial-notebook
-          path: docs/jupyter_execute/tutorial.ipynb
+  execute:
+    permissions:
+      contents: read
+      issues: write
+    uses: canonical/doc-exec/.github/workflows/execute-notebooks.yaml@280d362e0e900dc1986039c4382d052b9c305836
+    with:
+      runs-on: ubuntu-26.04

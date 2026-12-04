@@ -14,6 +14,6 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: canonical/doc-exec/.github/workflows/execute-notebooks.yaml@v0.2.0
+    uses: canonical/doc-exec/.github/workflows/execute-notebooks.yaml@2c34e722c914dbe84691a15900da73ceb50ed7c0
     with:
       runs-on: ubuntu-26.04

@@ -12,6 +12,7 @@ Each revision is versioned by the date of the revision.
 
 - chore(docs): the tutorial notebook is now executed in CI and published with
   `doc-exec`, replacing the charm's own notebook extensions, Make targets and workflows.
+  Outputs are labelled and have no copy button, and commands start with a `$` prompt.
 - fix(rock): install `php-zip` so wp-cli 3 can extract the WordPress archive.
 
 ## 2026-11-16

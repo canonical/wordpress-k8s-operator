@@ -14,6 +14,6 @@ jobs:
       contents: write
       actions: read
       pull-requests: read
-    uses: canonical/doc-exec/.github/workflows/publish-notebooks.yaml@ed2492ce9d84bdabfb357ca6d2f8afadbb9f9f25
+    uses: canonical/doc-exec/.github/workflows/publish-notebooks.yaml@v0.2.0
     with:
       execute-workflow-file: execute_tutorial_notebook.yaml

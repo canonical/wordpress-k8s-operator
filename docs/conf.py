@@ -181,6 +181,8 @@ linkcheck_ignore = [
     "https://example.com",
     # SourceForge domains often block linkcheck
     r"https://.*\.sourceforge\.(net|io)/.*",
+    # Redirects to docs.f5.com, which serves an incomplete certificate chain
+    "https://docs.nginx.com/waf/",
 ]
 
 # A regex list of URLs where anchors are ignored by 'make linkcheck'

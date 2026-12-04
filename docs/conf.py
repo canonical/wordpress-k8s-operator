@@ -1,10 +1,6 @@
 import datetime
 import os
-import sys
 import textwrap
-
-# Make the local Sphinx extensions in docs/_extensions importable.
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "_extensions"))
 
 # Configuration for the Sphinx documentation builder.
 # All configuration specific to your project should be done in this file.
@@ -185,6 +181,8 @@ linkcheck_ignore = [
     "https://example.com",
     # SourceForge domains often block linkcheck
     r"https://.*\.sourceforge\.(net|io)/.*",
+    # Redirects to docs.f5.com, which serves an incomplete certificate chain
+    "https://docs.nginx.com/waf/",
 ]
 
 # A regex list of URLs where anchors are ignored by 'make linkcheck'
@@ -226,8 +224,11 @@ extensions = [
     "sphinx_last_updated_by_git",
     "sphinx.ext.intersphinx",
     "sphinx_sitemap",
-    "fetch_tutorial_notebook",
+    "doc_exec",
 ]
+
+# Execute caller workflow file name, used by DOC_EXEC_MODE=artifact
+doc_exec_execute_workflow = "execute_tutorial_notebook.yaml"
 
 # Lets a plain ```mermaid fence (which GitHub also renders natively) be
 # treated as the {mermaid} directive, instead of requiring that directive
@@ -237,20 +238,7 @@ myst_fence_as_directive = {"mermaid"}
 # Excludes files or directories from processing
 exclude_patterns = [
     ".venv*",
-    "jupyter_execute",
-    ".jupyter_cache",
 ]
-
-# Tutorial notebook execution settings (myst-nb)
-nb_execution_mode = "cache"
-nb_execution_timeout = 3600
-nb_execution_show_tb = True
-nb_execution_raise_on_error = True
-# Merge consecutive stream outputs (e.g. successive stdout lines from a cell)
-# into a single rendered output block instead of one block per flush. Applies
-# at render time, so it takes effect for both live execution and the cached
-# notebook used on Read the Docs.
-nb_merge_streams = True
 
 html_css_files = [
     "https://assets.ubuntu.com/v1/d86746ef-cookie_banner.css",
@@ -278,23 +266,3 @@ intersphinx_mapping = {
     "cos": ("https://documentation.ubuntu.com/observability/latest/", None),
     "ops": ("https://canonical.com/juju/docs/ops/latest/", None),
 }
-
-
-def setup(app):
-    """Set up myst_nb with compatibility fix for canonical_sphinx.
-
-    canonical_sphinx loads myst_parser which registers all myst-related roles,
-    directives, transforms, and config values. When myst_nb subsequently calls
-    myst_parser setup again, it tries to re-register everything, causing conflicts.
-    """
-    import myst_parser.sphinx_ext.main as myst_main
-
-    # Only apply the no-op patch when myst_parser is already loaded by canonical_sphinx.
-    if "myst_parser" in app.extensions:
-
-        def _noop_setup_sphinx(app, load_parser=False):
-            return None
-
-        myst_main.setup_sphinx = _noop_setup_sphinx
-
-    app.setup_extension("myst_nb")

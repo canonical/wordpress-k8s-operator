@@ -82,6 +82,8 @@ parts:
       - WP_VERSION: 6.8.1
     build-packages:
       - curl
+      # wp-cli 3 downloads WordPress as a zip archive.
+      - php-zip
     override-build: |
       curl -sSL --create-dirs https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp
       chmod +x wp

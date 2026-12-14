@@ -1,9 +1,7 @@
 # Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
-_commit: 2e97e2d
+_commit: 627bc66
 _src_path: gh:canonical/platform-engineering-documentation-files.git
 author: Canonical Ltd.
-discourse: https://discourse.charmhub.io
-display_contributors: false
 docs_host: canonical.com
 github_url: https://github.com/canonical/wordpress-k8s-operator
 html_favicon: ''
@@ -19,9 +17,7 @@ new_domain: canonical.com/juju/docs/wordpress-k8s-charm
 ogp_image: https://assets.ubuntu.com/v1/253da317-image-document-ubuntudocs.svg
 old_domain: canonical-wordpress-k8s-juju-charm.readthedocs-hosted.com
 product_page: charmhub.io/wordpress-k8s
-product_tag: ''
 project: WordPress charm
 repo_default_branch: main
 repo_folder: /docs/
 rtd_slug: juju/docs/wordpress-k8s-charm
-source_edit_link: https://github.com/canonical/wordpress-k8s-operator

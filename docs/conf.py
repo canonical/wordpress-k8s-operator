@@ -233,12 +233,9 @@ myst_fence_as_directive = {"mermaid"}
 # Excludes files or directories from processing
 exclude_patterns = [
     ".venv*",
-<<<<<<< before updating
     "jupyter_execute",
     ".jupyter_cache",
-=======
     "_dev",
->>>>>>> after updating
 ]
 
 # Tutorial notebook execution settings (myst-nb)
@@ -263,15 +260,6 @@ html_js_files = [
 
 <<<<<<< before updating
 # A string of reStructuredText appended to every source file.
-rst_epilog = """
-.. include:: /reuse/links.txt
-.. include:: /reuse/substitutions.txt
-"""
-
-# Workaround for https://github.com/canonical/canonical-sphinx/issues/34
-if "discourse_prefix" not in html_context and "discourse" in html_context:
-    html_context["discourse_prefix"] = html_context["discourse"] + "/t/"
-=======
 # Applies the Canonical PDF styling and configuration
 set_modern_pdf_config = True
 
@@ -279,7 +267,6 @@ set_modern_pdf_config = True
 # rst_prolog = """
 # .. |charm| replace:: MyCharm
 # """
->>>>>>> after updating
 
 # Intersphinx mappings for cross-referencing external documentation.
 intersphinx_mapping = {

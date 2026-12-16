@@ -81,7 +81,6 @@ Thinking about using the WordPress Operator for your next project? [Get in touch
 
 ```{toctree}
 :hidden:
-:maxdepth: 1
 
 Tutorial <tutorial>
 how-to/index

@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 Each revision is versioned by the date of the revision.
 
+## 2026-12-03
+
+- fix(rock): install `php-zip` so wp-cli 3 can extract the WordPress archive.
+
 ## 2026-11-16
 
 - docs(chore): Update landing pages to use `{ref}`-based references over direct paths.

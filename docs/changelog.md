@@ -11,7 +11,8 @@ Each revision is versioned by the date of the revision.
 ## 2026-12-24
 
 - chore(docs): the tutorial notebook is now executed in CI and published with
-  `doc-exec`, replacing the charm's own notebook extensions, Make targets and workflows.
+  `doc-exec`, replacing the charm's own notebook extensions and Make targets, and
+  moving the workflows to doc-exec's reusable workflows.
   Outputs are labelled and have no copy button, and commands start with a `$` prompt.
 
 ## 2026-12-03

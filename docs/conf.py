@@ -223,6 +223,8 @@ extensions = [
     "doc_exec",
 ]
 
+# Fetch notebook outputs from this repository even when origin is a fork
+doc_exec_repo = "canonical/wordpress-k8s-operator"
 # Execute caller workflow file name, used by DOC_EXEC_MODE=artifact
 doc_exec_execute_workflow = "execute_tutorial_notebook.yaml"
 

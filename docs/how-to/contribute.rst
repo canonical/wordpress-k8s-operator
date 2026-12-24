@@ -35,6 +35,7 @@ The notebook is executed and published with `doc-exec <https://github.com/canoni
 By default, ``make html`` renders the notebook without outputs and executes nothing.
 
 ``make html DOC_EXEC_MODE=execute`` executes the Jupyter notebook.
+Run ``make clean-doc`` first, so that outputs cached by an earlier build are not reused.
 This is intended for developers who want to test the code cells locally in the Jupyter notebooks.
 Since the Jupyter notebook documentation often will involve installing software such as Juju, LXD, and Kubernetes, it is recommended to use a VM or container to avoid conflicts with your local environment.
 In addition, the installation would need superuser privileges.

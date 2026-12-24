@@ -35,5 +35,5 @@ sphinxcontrib-mermaid==2.1.1
 vale==3.22.0.0
 
 # Downstream-specific dependencies (tutorial notebook)
-doc-exec @ git+https://github.com/canonical/doc-exec@27bd4c421a8bebd91e0e16890e41971ad0abcdd4
+doc-exec @ git+https://github.com/canonical/doc-exec@1388f3e8f481726a3765c4d53e8b73a049900d19
 bash_kernel==0.10.0
